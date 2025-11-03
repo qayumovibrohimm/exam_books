@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Update an existing book{% endblock %}
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto; padding: 20px; border-radius: 10px; background: #f8f9fa; box-shadow: 0 0 10px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center;">Update Book</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <div style="text-align: center; margin-top: 20px;">
+            <button type="submit" style="padding: 10px 20px; background-color: #ffc107; border: none; color: black; border-radius: 5px; cursor: pointer;">
+                Save Changes
+            </button>
+            <a href="{% url 'Book detail' object.id %}" style="margin-left: 10px; text-decoration: none; color: #007bff;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}
